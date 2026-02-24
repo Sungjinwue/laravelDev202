@@ -19,6 +19,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Register formatPrice helper for views
+        if (!function_exists('formatPrice')) {
+            function formatPrice($price)
+            {
+                return number_format($price, 2, ',', ' ') . ' €';
+            }
+        }
     }
 }
